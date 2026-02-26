@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Antigravity 使い方メモ</title>
+    <meta name="description"
+        content="AIコーディングエージェント「Antigravity」の使い方、Agent Manager、MCP、自動実行やユースケースをまとめた個人的な備忘録・Tips集です。">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+JP:wght@300;400;500;700&display=swap"
+        rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+
+<body>
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+
+    <button id="mobile-menu-btn" class="mobile-menu-btn" aria-label="メニューを開く">
+        <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2" fill="none"
+            stroke-linecap="round" stroke-linejoin="round">
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+    </button>
+
+    <div class="layout">
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <span class="logo-icon">✨</span>
+                    <span class="logo-text">Antigravity Memo</span>
+                </div>
+            </div>
+            <nav class="toc-nav">
+                <ul>
+                    <li><a href="#introduction" class="nav-link">はじめに</a></li>
+                    <li><a href="#basic-usage" class="nav-link">基本的な使い方</a>
+                        <ul>
+                            <li><a href="#starting-task" class="sub-nav-link">タスクの開始</a></li>
+                            <li><a href="#checking-progress" class="sub-nav-link">進捗の確認</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="#advanced-features" class="nav-link">高度な機能（すべての機能網羅）</a>
+                        <ul>
+                            <li><a href="#agent-manager" class="sub-nav-link">Agent Manager (サブエージェント)</a></li>
+                            <li><a href="#mcp" class="sub-nav-link">MCP (Model Context Protocol)</a></li>
+                            <li><a href="#auto-execution" class="sub-nav-link">全自動実行 (Turbo / Auto-run)</a></li>
+                            <li><a href="#custom-rules" class="sub-nav-link">Custom Rules (カスタムルール)</a></li>
+                            <li><a href="#workflows-slash" class="sub-nav-link">Custom Workflows (ワークフロー)</a></li>
+                            <li><a href="#skills" class="sub-nav-link">Skills (特殊スキル・拡張機能)</a></li>
+                            <li><a href="#artifacts" class="sub-nav-link">アーティファクトと知的・視覚的報告</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="#use-cases" class="nav-link">ユースケース・実践例</a>
+                        <ul>
+                            <li><a href="#use-case-1" class="sub-nav-link">1. ゼロからの新規アプリ開発</a></li>
+                            <li><a href="#use-case-2" class="sub-nav-link">2. 既存コードのリファクタリング</a></li>
+                            <li><a href="#use-case-3" class="sub-nav-link">3. 原因不明のエラー調査と修正</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </nav>
+            <div class="sidebar-footer">
+                <p>&copy; 2026 My Antigravity Memo</p>
+                <a href="https://github.com/shinnosuke1023/how-to-antigravity" target="_blank" class="github-link">View
+                    on GitHub</a>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <header class="hero">
+                <h1>Antigravity 使い方メモ</h1>
+                <p>AIコーディングアシスタント「Antigravity」を活用するための個人的な備忘録・Tips集</p>
+            </header>
+
+            <section id="introduction" class="content-section glass-panel">
+                <h2>はじめに</h2>
+                <p><strong>Antigravity</strong> は、Google
+                    DeepMindチームによって設計された強力なAIコーディングアシスタントです。単なるチャットボットではなく、複雑なコーディングタスクを自律的に遂行するエージェントとしての機能を持っています。</p>
+                <p>あなたとペアプログラミングを行い、新しいコードベースの作成、既存コードの修正・デバッグ、または技術的な質問への回答など、幅広い要望に応えることができます。</p>
+                <div class="alert note">
+                    <strong>💡 最大の特徴</strong><br>
+                    Antigravityは、ブラウザ操作、コマンド実行、ファイルの読み書きなど、実際の開発環境でエンジニアが行う操作をツールとして直接実行できる能力を持っています。
+                </div>
+            </section>
+
+            <section id="basic-usage" class="content-section glass-panel">
+                <h2>基本的な使い方</h2>
+
+                <h3 id="starting-task">タスクの開始</h3>
+                <p>タスクを依頼する際は、具体的な指示（プロンプト）をチャットに入力するだけです。特別な設定は必要ありません。</p>
+                <div class="code-block">
+                    <div class="code-header">
+                        <span>プロンプト例</span>
+                    </div>
+                    <pre><code>「PythonでFastAPIを使った簡単なToDoアプリのバックエンドを作成してください。SQLiteを使用し、CRUDのAPIエンドポイントを実装してください。」</code></pre>
+                </div>
+                <p>エージェントは自動的に要件を解釈し、必要なファイルを作成したり、コードを記述したりする作業を開始します（<strong>AGENTICモード</strong>）。</p>
+
+                <h3 id="checking-progress">進捗の確認とコミュニケーション</h3>
+                <p>複雑なタスクの場合、エージェントは自らタスクを細分化し、<strong>タスクUI</strong>（画面上のブロック）を通じて進捗を報告します。</p>
+                <ul>
+                    <li><strong>PLANNING（計画）:</strong>
+                        エージェントはまず実装計画（<code>implementation_plan.md</code>）を作成し、あなたにレビューを求めます。</li>
+                    <li><strong>EXECUTION（実行）:</strong> 計画に沿ってコードを書き、システムへ変更を加えます。</li>
+                    <li><strong>VERIFICATION（検証）:</strong> 変更が正しく機能するかテストを行い、その結果（<code>walkthrough.md</code>）を報告します。
+                    </li>
+                </ul>
+                <p>作業中に質問された場合は、チャットから返信することでタスクを進行させることができます。</p>
+            </section>
+
+            <section id="advanced-features" class="content-section glass-panel">
+                <h2>高度な機能（すべての機能網羅）</h2>
+                <p>Antigravityを圧倒的な生産性向上ツールへと昇華させる、深淵な機能群を紹介します。</p>
+
+                <h3 id="agent-manager">1. Agent Manager (複数サブエージェントの統括)</h3>
+                <p>Antigravityは単一のAIプロセスだけでなく、<strong>用途に特化したサブエージェント</strong>を立ち上げ、統括する能力（Agent
+                    Manager機能）を持っています。これにより、より複雑で「視覚的」または「並行」な作業が可能になります。</p>
+
+                <div class="code-block">
+                    <div class="code-header">
+                        <span>ブラウザサブエージェントの使い方</span>
+                    </div>
+                    <pre><code>(1) ローカルサーバーを立ち上げる（例： npx serve .）
+(2) チャットで以下のように指示する：
+「ブラウザで http://localhost:3000 を開いて、スマートフォンのサイズでサイドバーが正しく動作するか確認して、録画とスクリーンショットを提出してください。」</code></pre>
+                </div>
+                <div class="code-block">
+                    <div class="code-header">
+                        <span>ナレッジサブエージェントの使い方</span>
+                    </div>
+                    <pre><code>(1) プロジェクトの重要な決定事項やアーキテクチャについてチャットで議論する。
+(2) ナレッジサブエージェントがバックグラウンドで会話を解析し、自動的に `Knowledge Items (KI)` として保存します。
+(3) 次回の会話で「このプロジェクトのデータベース設計のナレッジを元に...」と指示すると、過去の文脈を再利用できます。</code></pre>
+                </div>
+
+                <h3 id="mcp">2. MCP (Model Context Protocol) 連携</h3>
+                <p>MCPは、AIモデルと外部のデータソースやツールを標準化された方法で安全に接続するプロトコルです。AntigravityはMCPサーバーを統合する機能を備えています。</p>
+                <div class="alert tip">
+                    <strong>使い方:</strong><br>
+                    外部のデータベース、社内のAPI、またはクラウドストレージの情報にアクセスするためのMCPサーバーが設定されている環境において、エージェントは自動的に
+                    <code>list_resources</code> や <code>read_resource</code> ツールを活用してデータを取得します。<br>
+                    <strong>プロンプト例:</strong>「MCPサーバーから最新の社内UIガイドライン（resource URI:
+                    `ui-guide`）を読み込んで、それに従ってボタンコンポーネントを作成してください。」
+                </div>
+
+                <h3 id="auto-execution">3. 全自動実行 (Turbo / Auto-run)</h3>
+                <p>エージェントがターミナルコマンドを実行する際、通常は安全性を担保するためにユーザーの承認（マウスクリック等）を待ちますが、これらを自動化して完全に手を離すことが可能です。</p>
+                <div class="code-block">
+                    <div class="code-header">
+                        <span>Turboアノテーションの使い方（ワークフロー内）</span>
+                    </div>
+                    <pre><code># 手動承認を1回だけスキップする場合
+// turbo
+2. `npm install react` を実行する
+
+# ファイル内のすべてのコマンド実行を自動化する場合
+// turbo-all
+2. `npm install` を実行
+3. `npm run build` を実行</code></pre>
+                </div>
+                <div class="alert note">
+                    <strong>注意:</strong> 破壊的変更を伴うコマンド（<code>rm -rf</code> や本番デプロイなど）にはTurboを使わず、手動で承認することを強く推奨します。
+                </div>
+
+                <h3 id="custom-rules">4. Custom Rules (カスタムルールの設定)</h3>
+                <p>プロジェクト固有のコーディング規約や、特定のライブラリのバージョンプレファレンスなどを、<strong>ユーザー・ルール</strong>として定着させることができます。</p>
+                <div class="code-block">
+                    <div class="code-header">
+                        <span>設定と使い方</span>
+                    </div>
+                    <pre><code>ユーザーインターフェースの設定画面、またはプロジェクト内の特定の設定ファイルに記載します。
+例：
+・ 常にUIコンポーネントにはVanilla CSSではなくTailwind CSSを使ってください。
+・ Rustのコードを書くときは必ず `cargo clippy` を実行させてから提出してください。
+・ 新しいファイルを生成する際は、必ず冒頭にライセンスヘッダーを追記してください。</code></pre>
+                </div>
+                <p>これを設定しておくことで、毎回プロンプトで指示しなくても、エージェントは常にその制約を遵守してコードを生成・修正します。</p>
+
+                <h3 id="workflows-slash">5. Custom Workflows (ワークフローとスラッシュコマンド)</h3>
+                <p>Antigravityの核となる機能の一つが、この<strong>ワークフロー定義機能</strong>です。<br>
+                    頻繁に行う定型作業や、プロジェクト特有の複雑なデプロイ手順などをYAMLフロントマターとMarkdownを用いたファイルとして定義できます。</p>
+                <ul class="feature-list">
+                    <li><strong>定義場所:</strong> プロジェクトルートの <code>.agents/workflows/</code> や
+                        <code>.agent/workflows/</code> ディレクトリに <code>[機能名].md</code> を配置します。
+                    </li>
+                    <li><strong>スラッシュコマンド化:</strong> 例えば <code>deploy-prod.md</code> というファイルを作ると、チャット画面で
+                        <code>/deploy-prod</code> と打ち込むだけでその手順が一連の自動作業として実行されます。
+                    </li>
+                    <li><strong>実行の自動化:</strong> ファイル内に <code>// turbo</code> (1ステップ自動) や <code>// turbo-all</code>
+                        (全ステップ自動) を記述することで、途中の確認プロンプトをスキップして高速にタスクを完遂させることができます。</li>
+                </ul>
+                <div class="code-block">
+                    <div class="code-header">
+                        <span>ワークフローの作り方と呼び出し方</span>
+                    </div>
+                    <pre><code>(1) ファイルの作成:
+プロジェクトルートに `.agents/workflows/deploy-prod.md` を作成し、以下を記述します。
+
+---
+description: 本番環境へのビルドとデプロイを行います
+---
+1. `npm run build` を実行する
+// turbo
+2. 生成された `dist` フォルダの内容をS3バケットにアップロードする手順を実行する
+
+(2) 呼び出し（スラッシュコマンド）:
+チャット画面で `/deploy-prod` と入力して送信するだけです。</code></pre>
+                </div>
+
+                <h3 id="skills">6. Skills (特殊スキル・拡張機能)</h3>
+                <p>Antigravityは基礎的なコーディング能力に加え、特定の複雑なタスクを実行するための<strong>「Skills（スキル）」</strong>と呼ばれる拡張機能を備えています。</p>
+                <div class="alert note">
+                    <strong>スキルの仕組み:</strong><br>
+                    スキルは、エージェントが特定の作業を行うための詳細な手順やスクリプトがまとめられたフォルダセットです。エージェントは要求されたタスクに関連するスキルを見つけると、自律的にその `SKILL.md`
+                    を読み込み、そこに定義された専門的な手順を正確に実行します。これにより、未経験の高度な作業でも確実に対応することができます。
+                </div>
+                <div class="code-block">
+                    <div class="code-header">
+                        <span>スキルの使い方</span>
+                    </div>
+                    <pre><code>スキルは主に `.agents/skills/[スキル名]/SKILL.md` のような形でシステムやリポジトリにインストールされています。
+特別な呼び出しコマンドは必要ありません。
+
+プロンプト例：
+「現在のデータベーススキーマを解析して、リバースエンジニアリングでER図を生成して」
+↓
+エージェントは自動的に「ER図生成スキル」に関連するフォルダを見つけ、`SKILL.md` の手順と専用スクリプトを読み込んで高度なタスクを実行します。</code></pre>
+                </div>
+
+                <h3 id="artifacts">7. アーティファクトと知的・視覚的報告</h3>
+                <p>Antigravityは変更内容をテキストでダラダラと出力するのではなく、<code>.md</code>
+                    形式の<strong>アーティファクト（成果物ファイル）</strong>として綺麗な見栄えで提出します。</p>
+                <p>これには、Mermaidを利用したアーキテクチャ図、GitHubスタイルのDiff（変更点）表示、埋め込まれたスクリーンショット画像やビデオ（ブラウザサブエージェントの操作録画）などが含まれ、レポートの質が極めて高くなります。
+                </p>
+                <div class="code-block">
+                    <div class="code-header">
+                        <span>アーティファクトを引き出す使い方</span>
+                    </div>
+                    <pre><code>単にコードを書かせるだけでなく、以下のように「まとめ」を要求するとより効果的です。
+
+「このプロジェクトのディレクトリ構造と各ファイルの依存関係を解析し、その結果をMermaidのアーキテクチャ図を含んだアーティファクトとして出力してください。」</code></pre>
+                </div>
+                <p>結果として、グラフィカルな図表、コードのDiff（差分）、画面録画などが埋め込まれたリッチなレポートが右側のパネル等に表示されます。</p>
+            </section>
+
+            <section id="use-cases" class="content-section glass-panel">
+                <h2>ユースケース・実践例</h2>
+
+                <h3 id="use-case-1">1. ゼロからの新規アプリ開発（要件定義〜モックアップ）</h3>
+                <p><strong>シナリオ:</strong> 社内のタスク管理ツールを新しくモダンな技術スタックで作りたい。</p>
+                <div class="code-block">
+                    <pre><code>「Next.js（App Router）とTailwindCSSを使って、カンバン方式のタスク管理アプリのモックアップを作ってください。
+まずはどのようなコンポーネント設計にするか implementation_plan.md を作成し、私にレビューさせてください。
+承認後、ドラッグ＆ドロップできるUIを実装し、最後にブラウザサブエージェントを使って画面キャプチャを撮って見せてください。」</code></pre>
+                </div>
+                <p><strong>Antigravityの動き:</strong> PLANNINGモードで計画書を提出し、承認後に `npx create-next-app`
+                    等を実行。コードを書き、最後にブラウザを立ち上げてUIが正常に動作しているビデオをあなたに見せます。</p>
+
+                <h3 id="use-case-2">2. 既存コードのリファクタリングとテスト追加</h3>
+                <p><strong>シナリオ:</strong> 肥大化した1つの巨大なファイルを、機能ごとに分割したい。</p>
+                <div class="code-block">
+                    <pre><code>「src/utils/helpers.ts のコードが肥大化しています。日時処理、文字列操作、APIリクエスト処理の3つのファイルに分割してください。
+分割後、それぞれの関数に対してJestでユニットテストを書き、テストが通ることを確認（VERIFICATION）してください。」</code></pre>
+                </div>
+                <p><strong>Antigravityの動き:</strong> コードを安全に分割し、テストコードを新規作成。自律的に <code>npm run test</code>
+                    を実行し、もしテストが落ちた場合はその原因を分析して修正する作業を繰り返します。すべて完了したらレポートを提出します。</p>
+
+                <h3 id="use-case-3">3. 原因不明のエラー調査と修正（デバッグ）</h3>
+                <p><strong>シナリオ:</strong> アプリをビルドしようとするとよくわからないエラーが出る。</p>
+                <div class="code-block">
+                    <pre><code>「現在 npm run build を実行すると原因不明のエラーが出て失敗します。エラーログを読んで原因を特定し、修正してください。もし足りないライブラリがあれば npm install して構いません。// turbo-all」</code></pre>
+                </div>
+                <p><strong>Antigravityの動き:</strong>
+                    実際にコマンドを実行してエラーログを読みます。スタックトレースから不要なインポートや型の不一致、ライブラリのバージョン競合を発見し、複数ファイルにまたがるコード修正を加え、ビルドが通るまで自律的にデバッグを続けます。
+                </p>
+            </section>
+
+        </main>
+    </div>
+
+    <script src="assets/js/main.js"></script>
+</body>
+
+</html>
